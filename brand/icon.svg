@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Store X-ray by MadaStack</title>
+  <!-- Drawn from the owner's Store X-ray Neon Brand Kit (2026-12-09), with a plain bag in place of Shopify's logo. -->
+  <defs>
+    <linearGradient id="tile" x1="112" y1="112" x2="912" y2="912" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B2216"/><stop offset="1" stop-color="#010603"/>
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="112" y="112" width="800" height="800" rx="200" fill="url(#tile)" stroke="#00FF66" stroke-width="16" filter="url(#glow)"/>
+  <path transform="skewX(-14) translate(90 0)" d="M210 400V196h62l74 92 74-92h62v204h-58V294l-78 94-78-94v106z" fill="#FFFFFF"/>
+  <g filter="url(#glow)">
+    <circle cx="560" cy="584" r="226" fill="#010603" stroke="#00FF66" stroke-width="26"/>
+    <path d="M726 750L826 850" stroke="#00FF66" stroke-width="62" stroke-linecap="round"/>
+  </g>
+  <rect x="420" y="476" width="280" height="216" rx="20" fill="#0B2216" stroke="#00FF66" stroke-width="12"/>
+  <path d="M420 520H700" stroke="#00FF66" stroke-width="10"/>
+  <g fill="#00FF66"><circle cx="446" cy="498" r="7"/><circle cx="470" cy="498" r="7"/><circle cx="494" cy="498" r="7"/></g>
+  <path d="M508 568h104l14 104H494z" fill="#00FF66"/>
+  <path d="M536 588v-34a24 24 0 0 1 48 0v34" stroke="#00FF66" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="536" cy="590" r="7" fill="#0B2216"/><circle cx="584" cy="590" r="7" fill="#0B2216"/>
+</svg>
