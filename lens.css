@@ -10,8 +10,8 @@
 /* The lens turns the real page under it into a green X-ray. */
 #shopify-xray .xray-lens { position: fixed; left: var(--x); top: var(--y); width: calc(var(--r) * 2); height: calc(var(--r) * 2);
   transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden;
-  backdrop-filter: grayscale(1) invert(1) brightness(.55) sepia(1) hue-rotate(75deg) saturate(4) contrast(1.4);
-  -webkit-backdrop-filter: grayscale(1) invert(1) brightness(.55) sepia(1) hue-rotate(75deg) saturate(4) contrast(1.4);
+  backdrop-filter: grayscale(1) invert(1) brightness(.4) sepia(1) hue-rotate(75deg) saturate(2.2) contrast(1.3);
+  -webkit-backdrop-filter: grayscale(1) invert(1) brightness(.4) sepia(1) hue-rotate(75deg) saturate(2.2) contrast(1.3);
   box-shadow: 0 0 0 2px var(--glow), 0 0 24px 4px rgba(0,255,102,.55), 0 0 0 7px rgba(1,6,3,.8), inset 0 0 40px rgba(0,255,102,.35); }
 #shopify-xray .xray-lens::before { content: ""; position: absolute; inset: 0;
   background: repeating-linear-gradient(to bottom, rgba(0,255,102,.08) 0 1px, transparent 1px 3px); }
@@ -27,7 +27,7 @@
 /* The readout beside the lens and the store summary. */
 #shopify-xray .xray-card, #shopify-xray .xray-summary { position: fixed; background: rgba(1,6,3,.94); border: 1px solid rgba(0,255,102,.55);
   box-shadow: 0 0 18px rgba(0,255,102,.25); padding: 10px 12px; max-width: 340px; }
-#shopify-xray .xray-card { left: calc(var(--x) + var(--r) + 16px); top: calc(var(--y) - var(--r)); }
+#shopify-xray .xray-card { left: calc(var(--x) + var(--r) + 16px); top: max(8px, calc(var(--y) - var(--r))); }
 #shopify-xray .xray-card.is-flipped { left: auto; right: calc(100vw - var(--x) + var(--r) + 16px); }
 #shopify-xray .xray-summary { right: 16px; bottom: 16px; max-height: 45vh; overflow: auto; pointer-events: auto; }
 #shopify-xray h2 { margin: 0 0 6px; font-weight: bold; color: var(--glow); text-transform: none; letter-spacing: 0; }
