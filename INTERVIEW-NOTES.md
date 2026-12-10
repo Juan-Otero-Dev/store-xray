@@ -1,4 +1,4 @@
-# Interview notes: Shopify Store X-ray
+# Interview notes: Store X-ray by MadaStack
 
 These are the choices I made and why, so I can defend every one of them.
 

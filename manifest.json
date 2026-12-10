@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Shopify Store X-ray",
+  "name": "Store X-ray by MadaStack",
   "version": "0.1.0",
   "description": "Point a lens at any part of a Shopify store to see the section, app, speed and accessibility problems behind it.",
   "action": {

@@ -1,0 +1,13 @@
+{
+  "name": "Store X-ray",
+  "endorsement": "by MadaStack",
+  "colors": {
+    "xray-green": "#00ff66",
+    "near-black": "#010603",
+    "dark-green": "#0b2216",
+    "white": "#ffffff",
+    "light-background-green": "#007d35"
+  },
+  "typeface": "Inter",
+  "tagline": "Point at any part of a Shopify store and see what's behind it."
+}
