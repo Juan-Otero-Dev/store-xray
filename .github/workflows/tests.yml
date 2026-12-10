@@ -1,0 +1,14 @@
+# Every push and pull request loads the test page in headless Chrome and fails unless every check passes.
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          result=$(google-chrome --headless=new --disable-gpu --no-sandbox --dump-dom "file://$PWD/test/checks.test.html" | grep -o 'RESULT [0-9][^<]*')
+          echo "$result"
+          [[ "$result" =~ ^RESULT\ ([0-9]+)/([0-9]+)\ passed ]] && [ "${BASH_REMATCH[1]}" = "${BASH_REMATCH[2]}" ]
