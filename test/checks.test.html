@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store X-ray checks</title>
+<style>
+  .low-contrast { color: #aaaaaa; background: #ffffff; }
+  .good-contrast { color: #111111; background: #ffffff; }
+  .photo-back { background-image: linear-gradient(#000, #000); color: #222222; }
+  img { width: 100px; }
+</style>
+</head>
+<body>
+<!-- Markup copied in shape from real stores: section ids, an app block and an app extension script. -->
+<script>window.Shopify = {}; Shopify.theme = {"name":"Dawn","id":1,"schema_name":"Dawn","schema_version":"15.0.0"};</script>
+<script src="https://cdn.shopify.com/extensions/01a2170b-10e9-751d-8d6c-f72831a98c3e/0.24.0/assets/app-loader.js" async></script>
+<script src="https://cdn.shopify.com/extensions/01a2170b-10e9-751d-8d6c-f72831a98c3e/0.24.0/assets/block-wishlist-page.js" async></script>
+<div id="shopify-section-sections--1__header"><a href="/" id="named-link">Home</a><a href="/cart" id="empty-link"></a></div>
+<div id="shopify-section-template--2__image_banner_wnUtEQ">
+  <img id="no-alt" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+  <img id="has-alt" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+  <div id="shopify-block-AeEtBSG__tolstoy_ads_image_video_carousel_block_yKLpUG" class="shopify-block shopify-app-block"><span id="in-app">Watch</span></div>
+  <div id="shopify-block-ANE4wZW__6680288666557934739" class="shopify-block shopify-app-block"><span id="in-numbered-app">Save</span></div>
+</div>
+<style>div:empty { display: none; } /* Dawn hides empty divs */</style>
+<link rel="stylesheet" href="../lens.css"><div id="shopify-xray"><div class="xray-lens" id="lens-probe"></div></div>
+<div id="shopify-section-template--2__featured_collection">
+  <p id="low" class="low-contrast">Faint text</p>
+  <p id="good" class="good-contrast">Clear text</p>
+  <p id="on-photo" class="photo-back">Text on a picture</p>
+  <div class="banner" style="position: relative">
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
+    <div style="position: relative"><p id="on-banner" style="color: #ffffff">White text over a banner photo</p></div>
+  </div>
+  <label>Email <input id="labelled" type="email"></label>
+  <input id="unlabelled" type="email">
+  <button id="icon-button" aria-label="Open cart"></button>
+</div>
+<p id="outside">Outside every section</p>
+
+<output id="result"></output>
+<script src="../checks.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const results = [];
+  const check = (name, actual, expected) => results.push({ name, ok: JSON.stringify(actual) === JSON.stringify(expected), actual, expected });
+  const kinds = (el) => XrayChecks.problemsOf(el).map((p) => p.kind);
+
+  check("reads the theme name and version", XrayChecks.themeOf(document), { name: "Dawn", version: "15.0.0" });
+  check("names a section and drops Shopify's random tail", XrayChecks.sectionOf($("no-alt")).likelyFile, "sections/image-banner.liquid");
+  check("tells header groups from page templates", XrayChecks.sectionOf($("named-link")).area, "header or footer group");
+  check("finds no section outside every section", XrayChecks.sectionOf($("outside")), null);
+  check("counts every section on the page", XrayChecks.sectionsIn(document).length, 3);
+  check("names an app block by its readable name", XrayChecks.appOf($("in-app")).name, "tolstoy ads image video carousel block");
+  check("says so when an app block has only a number", XrayChecks.appOf($("in-numbered-app")).name, "an app (its block has no readable name)");
+  check("finds no app outside app blocks", XrayChecks.appOf($("low")), null);
+  check("groups app scripts by app", XrayChecks.scriptSources(document).find((s) => s.source.startsWith("app")), { source: "app 01a2170b", hint: "app-loader.js", scripts: 2, bytes: 0 });
+  check("flags an image with no alt attribute", kinds($("no-alt")), ["access"]);
+  check("accepts an empty alt as a decorative image", kinds($("has-alt")), []);
+  check("flags a link with no name", kinds($("empty-link")), ["access"]);
+  check("accepts a link with text", kinds($("named-link")), []);
+  check("accepts a button named by aria-label", kinds($("icon-button")), []);
+  check("accepts an input inside its label", kinds($("labelled")), []);
+  check("flags an input with no label", kinds($("unlabelled")), ["access"]);
+  check("flags faint text", kinds($("low")), ["access"]);
+  check("accepts clear text", kinds($("good")), []);
+  check("gives no contrast answer for text on a picture", kinds($("on-photo")), []);
+  check("gives no contrast answer for text over a banner image", kinds($("on-banner")), []);
+  check("computes the contrast ratio of black on white", Number(XrayChecks.contrastRatio({ r: 0, g: 0, b: 0 }, { r: 255, g: 255, b: 255 }).toFixed(1)), 21);
+
+  check("keeps the lens visible on themes that hide empty divs", getComputedStyle($("lens-probe")).display, "block");
+  $("lens-probe").parentElement.remove();
+
+  const failed = results.filter((r) => !r.ok);
+  $("result").textContent = `RESULT ${results.length - failed.length}/${results.length} passed` +
+    failed.map((f) => `\nFAIL ${f.name}: got ${JSON.stringify(f.actual)}, expected ${JSON.stringify(f.expected)}`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+#shopify-xray { --glow: #00ff66; --x: 50vw; --y: 50vh; --r: 130px; position: fixed; inset: 0; z-index: 2147483647;
+  pointer-events: none; font: 12px/1.45 ui-monospace, Menlo, monospace; color: #d9ffe6; }
+
+/* Themes often hide empty divs (Dawn does), and the lens and outlines are empty divs. */
+#shopify-xray div { display: block; }
+/* Store styles must not leak into the readout. */
+#shopify-xray * { font: inherit; letter-spacing: normal; text-transform: none; text-align: left; }
+#shopify-xray [hidden] { display: none; }
+
+/* The lens turns the real page under it into a green X-ray. */
+#shopify-xray .xray-lens { position: fixed; left: var(--x); top: var(--y); width: calc(var(--r) * 2); height: calc(var(--r) * 2);
+  transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden;
+  backdrop-filter: grayscale(1) invert(1) brightness(.55) sepia(1) hue-rotate(75deg) saturate(4) contrast(1.4);
+  -webkit-backdrop-filter: grayscale(1) invert(1) brightness(.55) sepia(1) hue-rotate(75deg) saturate(4) contrast(1.4);
+  box-shadow: 0 0 0 2px var(--glow), 0 0 24px 4px rgba(0,255,102,.55), 0 0 0 7px rgba(1,6,3,.8), inset 0 0 40px rgba(0,255,102,.35); }
+#shopify-xray .xray-lens::before { content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0,255,102,.08) 0 1px, transparent 1px 3px); }
+#shopify-xray .xray-lens::after { content: ""; position: absolute; left: 0; right: 0; height: 40px; top: -40px;
+  background: linear-gradient(to bottom, transparent, rgba(0,255,102,.28), transparent); animation: xray-sweep 2.4s linear infinite; }
+@keyframes xray-sweep { to { top: 100%; } }
+
+/* Outlines for the element and the section under the lens. */
+#shopify-xray .xray-box { position: fixed; outline: 1px dashed rgba(0,255,102,.7); }
+#shopify-xray .xray-box.is-section { outline: 1px solid rgba(92,242,255,.8); }
+#shopify-xray .xray-box.is-app { outline: 2px solid #ffd166; }
+
+/* The readout beside the lens and the store summary. */
+#shopify-xray .xray-card, #shopify-xray .xray-summary { position: fixed; background: rgba(1,6,3,.94); border: 1px solid rgba(0,255,102,.55);
+  box-shadow: 0 0 18px rgba(0,255,102,.25); padding: 10px 12px; max-width: 340px; }
+#shopify-xray .xray-card { left: calc(var(--x) + var(--r) + 16px); top: calc(var(--y) - var(--r)); }
+#shopify-xray .xray-card.is-flipped { left: auto; right: calc(100vw - var(--x) + var(--r) + 16px); }
+#shopify-xray .xray-summary { right: 16px; bottom: 16px; max-height: 45vh; overflow: auto; pointer-events: auto; }
+#shopify-xray h2 { margin: 0 0 6px; font-weight: bold; color: var(--glow); text-transform: none; letter-spacing: 0; }
+#shopify-xray dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+#shopify-xray dt { color: #0fbf55; }
+#shopify-xray dd { margin: 0; }
+#shopify-xray ul { margin: 6px 0 0; padding-left: 16px; }
+#shopify-xray li { margin: 2px 0; }
+#shopify-xray .is-speed { color: #ffd166; }
+#shopify-xray .is-access { color: #ff8fa3; }
+#shopify-xray button { pointer-events: auto; font: inherit; color: #010603; background: var(--glow); border: 0; padding: 3px 8px; cursor: pointer; }
+#shopify-xray .xray-summary header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+@media (prefers-reduced-motion: reduce) { #shopify-xray .xray-lens::after { display: none; } }
