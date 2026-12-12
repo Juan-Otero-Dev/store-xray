@@ -43,6 +43,11 @@ The Liquid file name is a strong guess built from the section's id, not a certai
 Text that sits on a photo gets no contrast verdict, because judging it would take a look at the pixels. Some apps give
 their blocks only a number, and the lens says so instead of guessing a name.
 
+## Author
+
+Built by Juan Otero, MadaStack. ORCID [0009-0006-9361-2496](https://orcid.org/0009-0006-9361-2496).
+To cite it, use the "Cite this repository" button on GitHub.
+
 ## License
 
 MIT. Use it, change it and build on it, and keep my name on the copy you start from.

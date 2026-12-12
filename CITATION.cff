@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Store X-ray"
+abstract: "A Chrome extension that shows which theme section, app and problem sit behind any part of a Shopify store."
+authors:
+  - family-names: Otero
+    given-names: Juan
+    orcid: "https://orcid.org/0009-0006-9361-2496"
+license: MIT
+repository-code: "https://github.com/Juan-Otero-Dev/store-xray"
