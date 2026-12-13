@@ -1,5 +1,7 @@
 <h1><img src="brand/readme-header.png" alt="Store X-ray by MadaStack. Point at any part of a Shopify store and see what's behind it." width="100%"></h1>
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25139212.svg)](https://doi.org/10.5281/zenodo.25139212)
+
 Every Shopify store owner I have worked with has asked me some version of the same question: why is this part of my
 store slow, broken or ugly, and who put it there? The answer is usually buried in a theme file, an app someone installed
 two years ago or an image nobody resized. This extension answers it in one click. Turn it on, point the lens at any part
