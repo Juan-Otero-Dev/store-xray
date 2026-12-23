@@ -4,8 +4,11 @@
 
 Every Shopify store owner I have worked with has asked me some version of the same question: why is this part of my
 store slow, broken or ugly, and who put it there? The answer is usually buried in a theme file, an app someone installed
-two years ago or an image nobody resized. This extension answers it in one click. Turn it on, point the lens at any part
-of the store and it tells you which theme section built it, which app added it and what is wrong with it.
+two years ago or an image nobody resized.
+
+This extension answers it in one click. Turn it on, point the lens at any part of the store and it tells you which theme section built it, which app added it and what is wrong with it.
+
+![Store X-ray running on Shopify's Dawn demo store: the lens over the hero banner names its section and Liquid file, and the panel lists the theme, sections, scripts and problems](docs/demo.png)
 
 ## What the lens tells you
 
