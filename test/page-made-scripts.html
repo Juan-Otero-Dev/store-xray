@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Scripts the page makes itself</title>
+<script>window.Shopify = {}; Shopify.theme = {"name":"Dawn","id":1,"schema_name":"Dawn","schema_version":"15.0.0"};</script>
+<script src="data:text/javascript,window.fromData%20%3D%201"></script>
+<script>
+  // Some apps build a script in memory and load it from a blob: link.
+  const blob = new Blob(["window.fromBlob = 1"], { type: "text/javascript" });
+  const made = document.createElement("script");
+  made.src = URL.createObjectURL(blob);
+  document.head.append(made);
+</script>
+</head>
+<body>
+<main style="padding:40px;font:16px sans-serif">
+  <h1>A page that makes its own scripts</h1>
+  <p>One script comes from a data: link and one from a blob: link. The X-ray panel should list them as "made by the page".</p>
+</main>
+<!-- The same three files the toolbar button injects. -->
+<link rel="stylesheet" href="../lens.css">
+<script src="../checks.js"></script>
+<script src="../content.js"></script>
+</body>
+</html>

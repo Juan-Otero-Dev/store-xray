@@ -15,6 +15,7 @@
 <script>window.Shopify = {}; Shopify.theme = {"name":"Dawn","id":1,"schema_name":"Dawn","schema_version":"15.0.0"};</script>
 <script src="https://cdn.shopify.com/extensions/01a2170b-10e9-751d-8d6c-f72831a98c3e/0.24.0/assets/app-loader.js" async></script>
 <script src="https://cdn.shopify.com/extensions/01a2170b-10e9-751d-8d6c-f72831a98c3e/0.24.0/assets/block-wishlist-page.js" async></script>
+<script src="data:text/javascript,void 0"></script>
 <div id="shopify-section-sections--1__header"><a href="/" id="named-link">Home</a><a href="/cart" id="empty-link"></a></div>
 <div id="shopify-section-template--2__image_banner_wnUtEQ">
   <img id="no-alt" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
@@ -55,6 +56,7 @@
   check("says so when an app block has only a number", XrayChecks.appOf($("in-numbered-app")).name, "an app (its block has no readable name)");
   check("finds no app outside app blocks", XrayChecks.appOf($("low")), null);
   check("groups app scripts by app", XrayChecks.scriptSources(document).find((s) => s.source.startsWith("app")), { source: "app 01a2170b", hint: "app-loader.js", scripts: 2, bytes: 0 });
+  check("names scripts the page made itself", XrayChecks.scriptSources(document).find((s) => s.source === "made by the page"), { source: "made by the page", hint: "", scripts: 1, bytes: 0 });
   check("flags an image with no alt attribute", kinds($("no-alt")), ["access"]);
   check("accepts an empty alt as a decorative image", kinds($("has-alt")), []);
   check("flags a link with no name", kinds($("empty-link")), ["access"]);

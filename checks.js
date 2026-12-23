@@ -50,7 +50,8 @@ const XrayChecks = (() => {
       const url = new URL(script.src, doc.baseURI);
       // App scripts live under /extensions/<app id>/<version>/assets/<file>; the first file name hints at the app.
       const extension = url.pathname.match(/^\/extensions\/([^/]+)\/[^/]+\/assets\/([^/]+)/);
-      const source = extension ? `app ${extension[1].slice(0, 8)}` : url.hostname;
+      // blob: and data: scripts are made by the page itself and have no host name to show.
+      const source = extension ? `app ${extension[1].slice(0, 8)}` : url.hostname || (url.protocol === "file:" ? "local file" : "made by the page");
       const entry = perf?.(url.href);
       const current = sources.get(source) || { source, hint: extension?.[2] || "", scripts: 0, bytes: 0 };
       current.scripts += 1;
